@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airline distribution mini-case · [Your Name]</title>
+<meta name="description" content="A two-page airline distribution mini-case with a scenario model, prepared for an application for (Associate) Consultant – Airline Commercial Strategy.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{--ink:#0f1b2d;--ink2:#3b4757;--muted:#6b7686;--line:#dfe3e8;--paper:#f7f5f0;--card:#fff;
+    --navy:#1d3b33;--sky:#5f9c86;--amber:#e0952b;--green:#2f7d5b;--red:#b5473a;
+    --serif:"Fraunces",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy)}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 28px 40px}
+  .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13.5px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .top b{font-size:15px}
+  .top .links a{margin-left:16px;text-decoration:none;font-weight:600}
+  .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-top:26px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 16px;letter-spacing:-.01em}
+  .answer{background:var(--navy);color:#fff;border-radius:6px;padding:20px 24px;font-size:15.5px}
+  .answer b{color:#f5c27a;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .answer p{margin:0}
+  h2{font-family:var(--serif);font-weight:600;font-size:20px;margin:28px 0 12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .stat{background:var(--card);padding:14px 16px}
+  .stat .n{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--navy);line-height:1}
+  .stat .t{font-size:13px;color:var(--ink2);margin-top:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+  .card h3{font-size:14px;margin:0 0 2px}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .bar-row{display:grid;grid-template-columns:130px 1fr 38px;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
+  .track{height:18px;background:#e9efec;border-radius:3px}
+  .fill{height:100%;border-radius:3px;background:var(--navy)}
+  .val{font-weight:600;text-align:right}
+  .note{font-size:12.5px;color:var(--ink2);margin:10px 0 0}
+  .ctl{margin-bottom:9px}
+  .ctl label{display:flex;justify-content:space-between;font-size:13px}
+  .ctl output{font-weight:600;color:var(--navy)}
+  input[type=range]{width:100%;accent-color:var(--navy);margin:2px 0 0}
+  .result{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+  .result .v{font-family:var(--serif);font-size:30px;font-weight:600}
+  .result small{font-size:12.5px;color:var(--ink2);text-align:right;max-width:58%}
+  .pos{color:var(--green)}.neg{color:var(--red)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:6px;padding:14px 16px;font-size:13.5px;color:var(--ink2)}
+  .step b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+  .step span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:13.5px}
+  td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td:first-child{width:38%;background:#f1f4f2;color:var(--ink2)}
+  .ph{background:#fff4e0;color:#8a5a12;border-radius:3px;padding:0 3px}
+  footer{margin-top:22px;font-size:11.5px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  @media (max-width:760px){.stats,.grid2,.steps{grid-template-columns:1fr}.top .links a{margin:0 14px 0 0}}
+  @media print{body{background:#fff;font-size:11.5px}.wrap{padding:0;max-width:none}.stats,.steps{grid-template-columns:repeat(3,1fr)!important}.grid2{grid-template-columns:1fr 1fr!important}h2{margin:16px 0 8px}h1{font-size:28px}.ctl{margin-bottom:4px}.card,.step,table,.stats{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div><b>[Your Name]</b> · Application for (Associate) Consultant – Airline Commercial Strategy</div>
+    <div class="links"><a href="mailto:you@example.com">Email</a><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a><a href="cv.pdf">CV</a></div>
+  </div>
+
+  <div class="eyebrow">Mini-case · Public data · Hypothetical client</div>
+  <h1>Should a mid-size European airline charge agencies for legacy GDS bookings?</h1>
+  <div class="answer">
+    <b>Short answer</b>
+    <p>Yes, but not first. Make NDC content better, then phase in a surcharge for leisure and online agencies while protecting corporate accounts. For "Carrier X" (10M tickets, 45% sold by agencies), moving 30% of agency tickets off legacy GDS adds about <strong>€5.7M a year</strong>. The plan breaks even if about 3% of agency volume goes to competitors, so that is the number to test before launch.</p>
+  </div>
+
+  <h2>The evidence</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">3.6%</div><div class="t">of airline revenue spent on distribution in 2025, down from 5.1% in 2007 (IATA)</div></div>
+    <div class="stat"><div class="n">88%</div><div class="t">of global agency bookings still use legacy EDIFACT, not NDC (ATPCO, 2026)</div></div>
+    <div class="stat"><div class="n">&gt;50%</div><div class="t">of Lufthansa Group's agency bookings now come through NDC (2026)</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Benchmark: Lufthansa Group surcharge per ticket, 2027</h3>
+      <p class="sub">USD. Direct and bilateral NDC channels are exempt.</p>
+      <div id="bars"></div>
+      <p class="note">The real GDS fee is usually put at a few dollars per segment, or roughly $8–12 a ticket. The surcharge is partly a cost pass-through and partly a lever to change agency behaviour. The main risk is corporate agencies: only 6–10% of US corporate agency sales used NDC in 2025.</p>
+    </div>
+    <div class="card">
+      <h3>Scenario model: try your own assumptions</h3>
+      <p class="sub">Fixed: 10M tickets, 45% via agencies, €75 margin per lost ticket. Defaults are illustrative.</p>
+      <div class="ctl"><label for="mig">Agency tickets moved off legacy GDS <output id="o_mig"></output></label><input type="range" id="mig" min="0" max="80" value="30"></div>
+      <div class="ctl"><label for="sav">Net cost saving per moved ticket <output id="o_sav"></output></label><input type="range" id="sav" min="0" max="15" step="0.5" value="6"></div>
+      <div class="ctl"><label for="anc">Extra ancillary revenue per moved ticket <output id="o_anc"></output></label><input type="range" id="anc" min="0" max="10" step="0.5" value="2"></div>
+      <div class="ctl"><label for="loss">Agency volume lost to competitors <output id="o_loss"></output></label><input type="range" id="loss" min="0" max="10" step="0.1" value="1.5"></div>
+      <div class="result"><div class="v" id="net"></div><small id="be"></small></div>
+    </div>
+  </div>
+
+  <h2>Recommendation for Carrier X</h2>
+  <div class="steps">
+    <div class="step"><b>1. Make NDC the better place to shop</b>Fare families, bundles and NDC-only offers, before any charge.<span>Months 0–6</span></div>
+    <div class="step"><b>2. Surcharge leisure and online agencies first</b>Set it near the real cost gap so it is defensible. Track NDC share and route market share.<span>Months 6–12</span></div>
+    <div class="step"><b>3. Protect corporate, then use the plan as leverage</b>Agree servicing standards with TMCs, and bring the volume-shift plan to the next GDS contract negotiation.<span>Months 6–18</span></div>
+  </div>
+
+  <h2>Why I fit the role</h2>
+  <table>
+    <tr><td>2–5 years in consulting or an airline commercial team</td><td><span class="ph">[X years as Insights Analyst at Company, working on … for clients such as …]</span></td></tr>
+    <tr><td>Data analysis and research; Excel, Tableau</td><td><span class="ph">[One concrete example with a number]</span></td></tr>
+    <tr><td>AI tools (Gemini, Claude or similar)</td><td>Used an LLM to speed up research for this page, then checked every figure against its source. <span class="ph">[Work example]</span></td></tr>
+    <tr><td>Presentations for senior executives</td><td>Answer first, then evidence, then plan, as on this page. <span class="ph">[Example]</span></td></tr>
+    <tr><td>Airline and travel interest; English; degree; travel</td><td><span class="ph">[Degree · languages · availability for Frankfurt hybrid and 20–40% travel]</span></td></tr>
+  </table>
+
+  <footer>
+    Sources: <a href="https://www.iata.org/contentassets/e32de75a3c1e46ec817af40ca63ba298/track1_day1_11h50_iata-exclusive-insight_1_olivier-hours_updated.pdf">IATA DDS</a> ·
+    <a href="https://www.travelweekly.com/Travel-News/Travel-Technology/ndcs-struggle-for-acceptance">Travel Weekly, Nov 2026</a> ·
+    <a href="https://www.travelmarketreport.com/air/articles/lufthansa-raises-gds-fee-starting-in-january">Travel Market Report, Dec 2026</a> ·
+    <a href="https://www.travelweekly.com/Mark-Pestronk/ndc-and-the-segment-incentive-issue?ct=tech">Travel Weekly (GDS fees)</a> ·
+    <a href="https://www.travelweekly.com/Travel-News/Travel-Technology/ARC-reports-rising-NDC-adoption-2025">ARC via Travel Weekly</a> ·
+    T2RL (channel split). Independent analysis for a job application; not affiliated with or endorsed by Oystin or any airline named.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var d=[["Sabre (EDIFACT)",27],["Amadeus (EDIFACT)",25],["Travelport (EDIFACT)",24],["NDC via GDS",9],["Direct NDC / web",0]],h="";
+  d.forEach(function(r,i){h+='<div class="bar-row"><div>'+r[0]+'</div><div class="track"><div class="fill" style="width:'+(r[1]/27*100)+'%'+(i==3?';background:var(--sky)':'')+'"></div></div><div class="val">$'+r[1]+'</div></div>';});
+  document.getElementById("bars").innerHTML=h;
+  var ids=["mig","sav","anc","loss"],ind=4.5,margin=75;
+  function calc(){
+    var v={};ids.forEach(function(i){v[i]=parseFloat(document.getElementById(i).value);});
+    document.getElementById("o_mig").textContent=v.mig+"%";
+    document.getElementById("o_sav").textContent="€"+v.sav.toFixed(1);
+    document.getElementById("o_anc").textContent="€"+v.anc.toFixed(1);
+    document.getElementById("o_loss").textContent=v.loss.toFixed(1)+"%";
+    var gain=ind*v.mig/100*(v.sav+v.anc), lost=ind*v.loss/100*margin, net=gain-lost;
+    var n=document.getElementById("net");
+    n.textContent=(net>=0?"+":"−")+"€"+Math.abs(net).toFixed(1)+"M / yr"; n.className="v "+(net>=0?"pos":"neg");
+    document.getElementById("be").innerHTML="Gain €"+gain.toFixed(1)+"M, lost margin €"+lost.toFixed(1)+"M. Breaks even at <b>"+(gain/(ind*margin)*100).toFixed(1)+"%</b> volume lost.";
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener("input",calc);});calc();
+})();
+</script>
+</body>
+</html>
